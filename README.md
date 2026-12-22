@@ -2,7 +2,7 @@
 
 Run [ExifTool](https://exiftool.org/) on top of
 [`goccy/go-perl`](https://github.com/goccy/go-perl) — a pure-Go build of Perl
-5.42.2 (transpiled from WebAssembly, no cgo, no external `perl`). A single static
+5.44.0 (transpiled from WebAssembly, no cgo, no external `perl`). A single static
 Go binary extracts image metadata without shelling out to an installed
 `exiftool`: ExifTool's Perl library is embedded (`go:embed`) and runs inside an
 in-process Perl interpreter.

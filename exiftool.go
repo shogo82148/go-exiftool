@@ -27,7 +27,6 @@ import (
 	"strings"
 
 	perl "github.com/goccy/go-perl"
-	perlfs "github.com/goccy/go-perl/fs"
 )
 
 // ExifTool is one Perl interpreter with Image::ExifTool loaded. Reuse it across
@@ -98,13 +97,21 @@ func New(opts ...Option) (*ExifTool, error) {
 		}
 		stdlibDir = dir
 	}
-	interp, err := perl.New(perl.Config{FS: perlfs.NewHostFS(), StdlibDir: stdlibDir})
+	guestStdlibDir, err := guestPath(stdlibDir)
+	if err != nil {
+		return nil, fmt.Errorf("locate Perl stdlib: %w", err)
+	}
+	guestLibDir, err := guestPath(libDir)
+	if err != nil {
+		return nil, fmt.Errorf("locate ExifTool lib: %w", err)
+	}
+	interp, err := perl.New(perl.Config{FS: newHostFS(), StdlibDir: guestStdlibDir})
 	if err != nil {
 		return nil, fmt.Errorf("start Perl interpreter: %w", err)
 	}
 
 	et := &ExifTool{interp: interp, cfg: cfg, libDir: libDir}
-	r, err := interp.Eval(context.Background(), buildBootScript(libDir))
+	r, err := interp.Eval(context.Background(), buildBootScript(guestLibDir))
 	if err != nil {
 		interp.Close()
 		return nil, fmt.Errorf("load Image::ExifTool: %w", err)
@@ -168,7 +175,11 @@ func (e *ExifTool) extract(hostPath, reportPath string, opts []ExtractOption) (*
 	for _, o := range opts {
 		o(&eo)
 	}
-	script := buildExtractScript(e.optionsList(eo), hostPath)
+	path, err := guestPath(hostPath)
+	if err != nil {
+		return nil, fmt.Errorf("exiftool: %w", err)
+	}
+	script := buildExtractScript(e.optionsList(eo), path)
 	r, err := e.interp.Eval(context.Background(), script)
 	if err != nil {
 		return nil, fmt.Errorf("exiftool: interpreter error: %w", err)

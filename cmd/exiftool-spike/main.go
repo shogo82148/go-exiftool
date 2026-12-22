@@ -1,5 +1,5 @@
 // Command exiftool-spike is a feasibility spike: it proves that ExifTool (a
-// pure-Perl program) runs unmodified on github.com/goccy/go-perl (Perl 5.42.2
+// pure-Perl program) runs unmodified on github.com/goccy/go-perl (Perl 5.44.0
 // transpiled from wasm to pure Go) and extracts image metadata.
 //
 // Usage:
@@ -11,7 +11,7 @@
 //
 // It prints the extracted tag/value pairs, ExifTool's version, and timings.
 //
-// Findings (go-perl v0.2.0):
+// Findings (go-perl v0.4.0):
 //   - The zero Config is a sandboxed in-memory FS, so we pass fs.NewHostFS()
 //     plus the extracted stdlib dir; ExifTool's lib/ and the image are then
 //     referenced by real host paths.

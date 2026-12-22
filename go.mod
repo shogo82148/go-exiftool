@@ -2,6 +2,6 @@ module github.com/shogo82148/go-exiftool
 
 go 1.27.0
 
-require github.com/goccy/go-perl v0.2.0
+require github.com/goccy/go-perl v0.4.0
 
-require github.com/goccy/perlwasm2go v0.2.2 // indirect
+require github.com/goccy/perlwasm2go v0.3.2 // indirect

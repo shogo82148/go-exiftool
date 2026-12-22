@@ -14,7 +14,7 @@ in-process Perl interpreter.
 Bundled ExifTool: **13.59**. Requires Go with `//go:embed`.
 
 **Supported platforms:** Linux and macOS. Windows is not supported yet —
-go-perl does not support it, so it is excluded from CI.
+CI runs the tests there to check whether go-perl works on it.
 
 ## Usage
 
@@ -98,7 +98,7 @@ a go-perl interpreter with `fs.NewHostFS()` and the extracted stdlib as `StdlibD
 `ExtractInfo`, collects tags as `{group, name, value, print}`, and returns them
 as JSON (via the bundled `JSON::PP`) for Go to decode.
 
-### go-perl v0.2.0 note
+### go-perl filesystem note
 
 go-perl's zero `Config` is a sandboxed in-memory filesystem. This library
 instead passes `fs.NewHostFS()` with the extracted stdlib directory as

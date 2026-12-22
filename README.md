@@ -13,8 +13,8 @@ in-process Perl interpreter.
 
 Bundled ExifTool: **13.59**. Requires Go with `//go:embed`.
 
-**Supported platforms:** Linux and macOS. Windows is not supported yet —
-CI runs the tests there to check whether go-perl works on it.
+**Supported platforms:** Linux, macOS, and Windows. On Windows, files must be on
+a drive (`C:\...`); UNC paths (`\\server\share\...`) are not supported.
 
 ## Usage
 
@@ -104,6 +104,9 @@ go-perl's zero `Config` is a sandboxed in-memory filesystem. This library
 instead passes `fs.NewHostFS()` with the extracted stdlib directory as
 `StdlibDir`, so ExifTool's `lib/` and input files are referenced by real host
 paths.
+
+On Windows, `fs.NewHostFS()` cannot open drive-letter paths, so a small read-only
+filesystem ([`hostfs_windows.go`](hostfs_windows.go)) serves the drives instead.
 
 ## Development
 

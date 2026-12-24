@@ -11,7 +11,7 @@ in-process Perl interpreter.
 > Metadata writing, an interpreter pool, and `io.Reader` streaming are not yet
 > implemented. See [DESIGN.md](DESIGN.md).
 
-Bundled ExifTool: **13.59**. Requires Go with `//go:embed`.
+Bundled ExifTool: **13.71**. Requires Go with `//go:embed`.
 
 **Supported platforms:** Linux, macOS, and Windows. On Windows, files must be on
 a drive (`C:\...`); UNC paths (`\\server\share\...`) are not supported.

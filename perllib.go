@@ -22,7 +22,7 @@ import (
 )
 
 // ExifToolVersion is the ExifTool release vendored in perllib.zip.
-const ExifToolVersion = "13.59"
+const ExifToolVersion = "13.71"
 
 //go:embed perllib.zip
 var perllibZip []byte

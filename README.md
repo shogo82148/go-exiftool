@@ -2,7 +2,7 @@
 
 Run [ExifTool](https://exiftool.org/) on top of
 [`goccy/go-perl`](https://github.com/goccy/go-perl) — a pure-Go build of Perl
-5.42.2 (transpiled from WebAssembly, no cgo, no external `perl`). A single static
+5.44.0 (transpiled from WebAssembly, no cgo, no external `perl`). A single static
 Go binary extracts image metadata without shelling out to an installed
 `exiftool`: ExifTool's Perl library is embedded (`go:embed`) and runs inside an
 in-process Perl interpreter.
@@ -13,8 +13,8 @@ in-process Perl interpreter.
 
 Bundled ExifTool: **13.59**. Requires Go with `//go:embed`.
 
-**Supported platforms:** Linux and macOS. Windows is not supported yet —
-go-perl does not support it, so it is excluded from CI.
+**Supported platforms:** Linux, macOS, and Windows. On Windows, files must be on
+a drive (`C:\...`); UNC paths (`\\server\share\...`) are not supported.
 
 ## Usage
 
@@ -98,12 +98,15 @@ a go-perl interpreter with `fs.NewHostFS()` and the extracted stdlib as `StdlibD
 `ExtractInfo`, collects tags as `{group, name, value, print}`, and returns them
 as JSON (via the bundled `JSON::PP`) for Go to decode.
 
-### go-perl v0.2.0 note
+### go-perl filesystem note
 
 go-perl's zero `Config` is a sandboxed in-memory filesystem. This library
 instead passes `fs.NewHostFS()` with the extracted stdlib directory as
 `StdlibDir`, so ExifTool's `lib/` and input files are referenced by real host
 paths.
+
+On Windows, `fs.NewHostFS()` cannot open drive-letter paths, so a small read-only
+filesystem ([`hostfs_windows.go`](hostfs_windows.go)) serves the drives instead.
 
 ## Development
 

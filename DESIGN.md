@@ -7,7 +7,7 @@ implementation.
 
 ## Verified foundations
 
-These behaviours were verified against go-perl v0.2.0 and drive the design:
+These behaviours were verified against go-perl v0.4.0 and drive the design:
 
 1. **Host filesystem backend.** `perl.New(perl.Config{FS: fs.NewHostFS(),
    StdlibDir: <perl.ExtractStdlib()>})` works; the host `/` is visible to the

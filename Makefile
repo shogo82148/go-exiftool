@@ -1,5 +1,5 @@
 # EXIFTOOL_VERSION must match the const ExifToolVersion in perllib.go.
-EXIFTOOL_VERSION ?= 13.59
+EXIFTOOL_VERSION ?= 13.71
 EXIFTOOL_REPO    ?= https://github.com/exiftool/exiftool
 
 .PHONY: test perllib tidy
